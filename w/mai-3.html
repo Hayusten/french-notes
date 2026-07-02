@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai · Ensemble 3 — Hayusten French Notes</title>
+<style>
+:root{
+  --navy:#0e2a49; --navy-2:#124d82; --gold:#f7931e; --gold-light:#fbbb73;
+  --cream:#FBF7EF; --cream-2:#F3ECDD; --ink:#1a2433; --line:#dcd5c4; --muted:#707893;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--cream); color:var(--ink);
+}
+.topbar{
+  background:linear-gradient(135deg,var(--navy) 0%, var(--navy-2) 100%);
+  color:#fff; padding:22px 20px 26px; text-align:center;
+}
+.topbar img{height:34px; margin-bottom:10px; display:inline-block;}
+.topbar h1{font-size:19px; margin:4px 0 2px; font-weight:700; letter-spacing:0.5px;}
+.topbar p{font-size:12.5px; color:var(--gold-light); margin:0; letter-spacing:0.5px; text-transform:uppercase;}
+.legal-foot{
+  text-align:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+  font-size:10.5px; color:var(--muted); line-height:1.6;
+}
+.legal-foot b{ color:var(--navy); }
+.legal-foot a{ color:var(--gold); font-weight:700; text-decoration:none; }
+.wrap{max-width:480px; margin:0 auto; padding:18px 16px 40px;}
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin-bottom:14px; border-left:4px solid var(--gold);
+}
+.card .row1{display:flex; align-items:baseline; gap:8px; margin-bottom:6px;}
+.word{font-size:20px; font-weight:800; color:var(--navy);}
+.pos{font-size:12px; font-style:italic; color:var(--muted);}
+.def{font-size:14.5px; color:#333; line-height:1.45; margin-bottom:6px;}
+.ex{font-size:13.5px; font-style:italic; color:#555; line-height:1.4; margin-bottom:10px;}
+.pt{
+  display:flex; align-items:center; gap:8px;
+  background:var(--cream-2); border-radius:8px; padding:8px 10px;
+  font-size:14px; color:var(--navy); font-weight:600;
+}
+.pt .flag{font-size:15px;}
+.listen-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:10px; background:var(--navy); color:#fff; border:none;
+  padding:9px 14px; border-radius:30px; font-size:13.5px; font-weight:600;
+  cursor:pointer;
+}
+.listen-btn:active{ background:var(--navy-2); }
+.listen-btn svg{width:14px; height:14px; fill:#fff;}
+.footer{
+  text-align:center; margin-top:30px; font-size:11.5px; color:var(--muted);
+}
+.footer a{color:var(--navy); text-decoration:none; font-weight:600;}
+.nav{display:flex; justify-content:space-between; max-width:480px; margin:0 auto; padding:0 16px;}
+.nav a{font-size:12.5px; color:var(--navy); text-decoration:none; font-weight:600;}
+.badge{
+  display:inline-block; background:var(--gold); color:#fff; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:20px; margin-bottom:8px; letter-spacing:0.4px;
+}
+.hint{ text-align:center; font-size:12px; color:var(--muted); margin:-6px 0 16px; }
+
+/* ---- Copyright modal ---- */
+.cw-overlay{
+  position:fixed; inset:0; background:rgba(14,42,73,0.72);
+  display:flex; align-items:center; justify-content:center;
+  z-index:9999; padding:20px; backdrop-filter: blur(2px);
+}
+.cw-modal{
+  background:#fff; border-radius:14px; max-width:360px; width:100%;
+  padding:26px 24px 22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+.cw-modal .cw-mark{ width:34px; height:34px; margin:0 auto 12px; display:block; }
+.cw-modal h2{ font-size:15.5px; color:var(--navy); margin:0 0 10px; font-weight:800; }
+.cw-modal p{ font-size:12.8px; color:#555; line-height:1.55; margin:0 0 6px; }
+.cw-modal a{ color:var(--gold); font-weight:700; text-decoration:none; }
+.cw-modal button{
+  margin-top:16px; background:var(--navy); color:#fff; border:none;
+  padding:10px 26px; border-radius:24px; font-size:13.5px; font-weight:700; cursor:pointer;
+}
+.cw-modal .cw-small{ font-size:10.8px; color:var(--muted); margin-top:10px; }
+
+/* ---- Newsletter banner (footer link) ---- */
+.nl-banner{
+  display:block; text-align:center; background:var(--cream-2); border:1px dashed var(--gold);
+  border-radius:10px; padding:10px 12px; font-size:12px; color:var(--navy); font-weight:600;
+  text-decoration:none; margin:16px 0;
+}
+.nl-banner span{ color:var(--gold); font-weight:800; }
+</style>
+</head>
+<body>
+  
+<div class="cw-overlay" id="cwOverlay">
+  <div class="cw-modal">
+    <img class="cw-mark" src="../assets/symbol.png">
+    <h2>&copy; Hayusten Lda &mdash; All Rights Reserved</h2>
+    <p>Ce contenu (mots, définitions, traductions et audio) est la propriété exclusive de <b>Hayusten Lda</b> et est fourni uniquement pour un usage personnel d&rsquo;apprentissage.</p>
+    <p>Questions ou autorisations : <a href="mailto:info@hayusten.com">info@hayusten.com</a></p>
+    <button onclick="closeCwModal()">J&rsquo;ai compris</button>
+    <div class="cw-small">Ce message s&rsquo;affiche une fois par appareil.</div>
+  </div>
+</div>
+
+  <div class="topbar">
+    <img src="../assets/symbol.png" alt="Hayusten">
+    <h1>HAYUSTEN FRENCH NOTES</h1>
+    <p>Mai &middot; Ensemble 3</p>
+  </div>
+  <div class="wrap">
+    <div class="hint">Appuyez sur <b>Écouter</b> pour entendre la prononciation</div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Contourner</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="def">Éviter un obstacle en passant autrement.</div>
+      <div class="ex">&ldquo;Ils ont trouvé un moyen de contourner le problème.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Contornar</div>
+      <button class="listen-btn" onclick="speak('Contourner', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Déduire</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="def">Arriver à une conclusion par le raisonnement.</div>
+      <div class="ex">&ldquo;À partir des indices, elle a déduit ce qui s&#x27;était passé.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Deduzir</div>
+      <button class="listen-btn" onclick="speak('Déduire', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Envisager</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="def">Imaginer quelque chose comme une possibilité future.</div>
+      <div class="ex">&ldquo;Il envisage une entreprise qui aide les gens à apprendre plus vite.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Vislumbrar, imaginar</div>
+      <button class="listen-btn" onclick="speak('Envisager', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Formuler</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="def">Créer ou développer soigneusement une idée ou un plan.</div>
+      <div class="ex">&ldquo;L&#x27;équipe a formulé une nouvelle stratégie de croissance.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Formular</div>
+      <button class="listen-btn" onclick="speak('Formuler', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Ampleur</span>
+        <span class="pos">n.</span>
+      </div>
+      <div class="def">L&#x27;importance ou la taille de quelque chose.</div>
+      <div class="ex">&ldquo;L&#x27;ampleur du problème a surpris tout le monde.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Amplitude, magnitude</div>
+      <button class="listen-btn" onclick="speak('Ampleur', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="row1">
+        <span class="word">Persévérer</span>
+        <span class="pos">v.</span>
+      </div>
+      <div class="def">Continuer avec effort malgré les obstacles.</div>
+      <div class="ex">&ldquo;Elle a persévéré jusqu&#x27;à atteindre son but.&rdquo;</div>
+      <div class="pt"><span class="flag">🇵🇹</span> Perseverar</div>
+      <button class="listen-btn" onclick="speak('Persévérer', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Écouter
+      </button>
+    </div>
+    
+    
+    <div class="nav">
+      <a href="mai-2.html">&larr; Précédent</a>
+      <a href="../index.html">Tous les ensembles</a>
+      <a href="juin-1.html">Suivant &rarr;</a>
+    </div>
+    
+    <a class="nl-banner" href="../subscribe.html"><span>&#9993;</span> Recevoir un mot par email chaque semaine ? (optionnel)</a>
+    <div class="legal-foot">
+      &copy; <b>Hayusten Lda</b> &mdash; La reproduction non autorisée de ce document est interdite.<br>
+      Tous droits réservés. Plus d&rsquo;informations : <a href="mailto:info@hayusten.com">info@hayusten.com</a>
+    </div>
+    <div class="footer">Hayusten Lda &middot; <a href="../index.html">hayusten.github.io/french-notes</a></div>
+  </div>
+  <script>
+function speak(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    alert('Pronunciation is not supported on this browser.');
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'fr-FR';
+  utter.rate = 0.92;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+}
+
+function closeCwModal(){
+  const el = document.getElementById('cwOverlay');
+  if (el) el.style.display = 'none';
+  try { localStorage.setItem('hayusten_copyright_ack', '1'); } catch(e) {}
+}
+(function(){
+  try {
+    if (localStorage.getItem('hayusten_copyright_ack') === '1') {
+      document.addEventListener('DOMContentLoaded', function(){
+        const el = document.getElementById('cwOverlay');
+        if (el) el.style.display = 'none';
+      });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
